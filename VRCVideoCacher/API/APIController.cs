@@ -114,6 +114,14 @@ public class ApiController : WebApiController
             return;
         }
 
+        // bypass nya media
+        if (requestUrl.StartsWith("https://nya.llc"))
+        {
+            Log.Information("URL Is Nya Media: Bypassing.");
+            await HttpContext.SendStringAsync(string.Empty, "text/plain", Encoding.UTF8);
+            return;
+        }
+
         var videoInfo = await VideoId.GetVideoId(requestUrl, avPro);
         if (videoInfo == null)
         {
